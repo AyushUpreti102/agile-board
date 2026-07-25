@@ -20,7 +20,6 @@ import SelectButton from 'primevue/selectbutton'
 import Tag from 'primevue/tag'
 import Textarea from 'primevue/textarea'
 import ToggleButton from 'primevue/togglebutton'
-import Tooltip from 'primevue/tooltip'
 
 export default {
   Avatar,
@@ -45,5 +44,4 @@ export default {
   Tag,
   Textarea,
   ToggleButton,
-  Tooltip,
 }

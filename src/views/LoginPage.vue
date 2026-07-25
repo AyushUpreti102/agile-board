@@ -2,7 +2,7 @@
 import { ref } from 'vue'
 import AuthLayout from '@/layouts/AuthLayout.vue'
 import { login } from '@/services/auth.service'
-import { storeToken } from '@/utils/authUtils'
+import { setAccessToken, setRefreshToken } from '@/utils/authUtils'
 import { useRouter } from 'vue-router'
 
 const router = useRouter()
@@ -12,8 +12,9 @@ const password = ref('')
 const rememberMe = ref(false)
 
 const handleLogin = async () => {
-  const result = await login({ email: email.value, password: password.value })
-  storeToken(result.token)
+  const response = await login({ email: email.value, password: password.value })
+  setAccessToken(response.accessToken)
+  setRefreshToken(response.refreshToken)
   router.push({ name: 'dashboard' })
 }
 </script>
